@@ -42,7 +42,7 @@ class action_plugin_htmlmetatags extends DokuWiki_Action_Plugin {
     // Override dokuwiki default meta tags
       $found = False;
       foreach($pageArray['meta'] as $k => $v) {
-        if ($v["name"] == $name) {
+        if (($v["name"] ?? $v["property"] ?? null) === $name) {
           $v["content"] = $value;
           $pageArray['meta'][$k] = $v;
           $found = True;
